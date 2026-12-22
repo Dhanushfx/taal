@@ -282,7 +282,8 @@ const Keyboard = (() => {
   function tick(ms) {
     if (!running) return;
     requestAnimationFrame(tick);
-    slow = ms - last > 34 ? slow + 1 : Math.max(0, slow - 1);
+    // Slow computer? Draw fewer pixels. Browsers also slow down windows you are not using, so ignore those.
+    slow = ms - last > 34 && document.hasFocus() ? slow + 1 : Math.max(0, slow - 1);
     if (slow > 25 && quality > .75) { quality = quality > 1 ? 1 : .75; slow = 0; resize(); }
     const dt = Math.min((ms - last) / 1000, .05); last = ms; clock += dt; step = dt;
     const ease = 1 - Math.exp(-dt * 7);
@@ -328,6 +329,7 @@ const Keyboard = (() => {
       floor.receiveShadow = true; frame.add(floor);
       colour = COLOURS[colourId]; paint(); api.setSwitch(switchId);
       resize(); new ResizeObserver(resize).observe(canvas);
+      addEventListener("focus", () => { slow = 0; if (quality < 1.75) { quality = 1.75; resize(); } });   // full sharpness when you come back
     },
     setColour(id) { if (COLOURS[id] === colour) return; from = colour; colour = COLOURS[id]; blend = still ? 1 : 0; paint(); if (still) draw(); },
     setSwitch(id) { mats.stem.color.set(SWITCHES[id].stem); if (still) draw(); },
