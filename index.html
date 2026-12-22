@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>Taal keyboard</title>
+<meta name="claude:search" content="Product website for Taal, a fictional 75% mechanical keyboard with English and Devanagari keycaps. Type on your own keyboard and the 3D one presses, clicks, sends ripples through the background and prints giant letters. Four colours flood the page, parts come apart on scroll, four switch sounds, one of them soft and quiet, a typing test, a configurator and a shopping bag. Ecommerce landing page, product configurator, frontend portfolio project.">
+<meta name="description" content="Taal is a concept for a mechanical keyboard with English and Devanagari on the keys. Type on it, take it apart, hear four switches and build your own.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Taal, a keyboard in two scripts">
+<meta property="og:description" content="Type on your own keyboard and this 3D one plays along, in English or Devanagari. A concept product page by Dhanush Chowke.">
+<meta property="og:url" content="https://dhanushfx.github.io/taal/">
+<meta property="og:image" content="https://dhanushfx.github.io/taal/img/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#order">Skip to ordering</a>
+<canvas id="backdrop" aria-hidden="true"></canvas>
+<canvas id="scene" role="img" aria-label="A 3D mechanical keyboard. Its keys move when you type."></canvas>
+
+<header>
+  <a class="brand" href="#top" aria-label="Taal, back to top"><span lang="hi">ताल</span> Taal</a>
+  <nav aria-label="Main">
+    <a href="#parts">Parts</a>
+    <a href="#switches">Switches</a>
+    <a href="#order">Order</a>
+    <button type="button" id="mute" title="Normal, soft or off">Sound on</button>
+    <button type="button" class="solid" id="open-bag">Bag <span id="bag-count">0</span></button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero" id="hero" aria-labelledby="title">
+    <div class="word" id="word" aria-hidden="true"><span></span></div>
+    <div class="hero-foot">
+      <div class="say">
+        <h1 id="title">Go on, type something</h1>
+        <p>English and Devanagari on the same keys. Use your own keyboard, or tap these.</p>
+        <div class="row">
+          <button type="button" class="solid" id="phrase">Type hello for me</button>
+          <div class="switcher" role="group" aria-label="Type in">
+            <button type="button" data-script="en" aria-pressed="true">English</button>
+            <button type="button" data-script="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+          </div>
+        </div>
+      </div>
+      <div class="pick">
+        <p class="colour-name"><b id="colour-name"></b> <span id="colour-note"></span></p>
+        <div class="swatches" id="swatches" role="group" aria-label="Colour"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="parts" id="parts" aria-labelledby="parts-title">
+    <div class="stick">
+      <div class="parts-copy">
+        <h2 id="parts-title">Six parts and no glue</h2>
+        <ol id="layers"></ol>
+      </div>
+      <svg id="lines" aria-hidden="true"><path/><circle r="5"/></svg>
+    </div>
+  </section>
+
+  <section class="switches" id="switches" aria-labelledby="switches-title">
+    <div class="box">
+      <h2 id="switches-title">Four switches, named after tabla strokes</h2>
+      <div class="switcher big" id="switch-tabs" role="group" aria-label="Switch"></div>
+      <p id="switch-text"></p>
+      <figure>
+        <svg id="curve" role="img"></svg>
+        <figcaption>How hard you press, all the way down. The dot is where the key registers. Sample figures.</figcaption>
+      </figure>
+      <button type="button" class="solid" id="hear">Play a beat on this switch</button>
+    </div>
+  </section>
+
+  <section class="test" id="test" aria-labelledby="test-title">
+    <div class="test-copy">
+      <h2 id="test-title">Keep time</h2>
+      <p id="line" class="line"></p>
+      <p id="result" role="status">Start typing the line. The clock starts with your first key.</p>
+      <button type="button" class="quiet" id="restart">Start again</button>
+    </div>
+  </section>
+
+  <section class="order" id="order" aria-labelledby="order-title">
+    <form class="box" id="form">
+      <h2 id="order-title">Build yours</h2>
+      <fieldset><legend>Colour</legend><div class="options" id="opt-colour"></div></fieldset>
+      <fieldset><legend>Switch</legend><div class="options" id="opt-switch"></div></fieldset>
+      <fieldset><legend>Letters on the keys</legend><div class="options">
+        <label><input type="radio" name="print" id="print-both" value="both" checked><span>English and Devanagari</span></label>
+        <label><input type="radio" name="print" id="print-en" value="en"><span>English only</span></label>
+      </div></fieldset>
+      <div class="total"><p id="total"></p><button class="solid" type="submit">Add to bag</button></div>
+      <p class="fine">Sample price. Free delivery in India, sent in 5 days, one year of repairs.</p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p class="brand"><span lang="hi">ताल</span> Taal</p>
+  <p>A concept project by Dhanush Chowke. Taal is not a real product, and nothing here can be bought. Prices and specifications are samples.</p>
+  <p>Built with HTML, CSS, JavaScript and Three.js. Every sound is made by code. Set in Khand and Hind by Indian Type Foundry.</p>
+</footer>
+
+<dialog id="bag" aria-labelledby="bag-title">
+  <div class="bag-top"><h2 id="bag-title" tabindex="-1">Your bag</h2><button type="button" id="close-bag">Close</button></div>
+  <ul id="bag-list"></ul>
+  <div class="bag-foot" id="bag-foot"><p id="bag-total"></p><button type="button" class="solid" id="checkout">Check out</button><p class="fine" id="checkout-note" role="status"></p></div>
+</dialog>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/backdrop.js"></script>
+<script src="js/keyboard.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
